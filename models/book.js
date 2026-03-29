@@ -9,7 +9,7 @@ const Book = sequelize.define('Book', {
 });
 
 
-const Category = require('./Category');
+const Category = require('./category');
 Book.belongsTo(Category, { foreignKey: 'category_id' });
 
 module.exports = Book;

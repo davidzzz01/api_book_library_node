@@ -1,4 +1,4 @@
-const BookRepository = require('../repositories/BookRepository');
+const BookRepository = require('../repositories/bookRepository');
 
 module.exports = {
   async listBooks() {
