@@ -8,8 +8,4 @@ const Book = sequelize.define('Book', {
   year: DataTypes.INTEGER
 });
 
-
-const Category = require('./category');
-Book.belongsTo(Category, { foreignKey: 'category_id' });
-
 module.exports = Book;

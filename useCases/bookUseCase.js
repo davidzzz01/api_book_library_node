@@ -1,27 +1,31 @@
-const BookRepository = require('../repositories/bookRepository');
+class BookUseCase {
+  constructor(bookRepository) {
+    this.bookRepository = bookRepository;
+  }
 
-module.exports = {
-  async listBooks() {
-    return await BookRepository.findAll();
-  },
+  async listBooks(pagination) {
+    return await this.bookRepository.findAllWithCategory(pagination);
+  }
 
   async getBook(id) {
-    return await BookRepository.findById(id);
-  },
+    return await this.bookRepository.findById(id);
+  }
 
   async createBook(data) {
-    return await BookRepository.create(data);
-  },
+    return await this.bookRepository.create(data);
+  }
 
   async updateBook(id, data) {
-    return await BookRepository.update(id, data);
-  },
+    return await this.bookRepository.update(id, data);
+  }
 
   async deleteBook(id) {
-    return await BookRepository.delete(id);
-  },
-
-  async listBooksByCategory(categoryName) {
-    return await BookRepository.findByCategoryName(categoryName);
+    return await this.bookRepository.delete(id);
   }
-};
+
+  async listBooksByCategory(categoryName, pagination) {
+    return await this.bookRepository.findByCategoryName(categoryName, pagination);
+  }
+}
+
+module.exports = BookUseCase;

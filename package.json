@@ -4,19 +4,27 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "NODE_ENV=test jest",
+    "start": "node app.js",
+    "dev": "nodemon app.js"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
     "express": "^5.1.0",
+    "helmet": "^8.1.0",
     "mysql2": "^3.20.0",
     "sequelize": "^6.37.8",
-    "sqlite3": "^6.0.1"
+    "zod": "^4.3.6"
   },
   "devDependencies": {
+    "jest": "^30.3.0",
     "nodemon": "^3.1.10",
-    "sequelize-cli": "^6.6.5"
+    "sequelize-cli": "^6.6.5",
+    "sqlite3": "^6.0.1",
+    "supertest": "^7.2.2"
   }
 }

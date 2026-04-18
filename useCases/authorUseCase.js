@@ -1,23 +1,27 @@
-const AuthorRepository = require('../repositories/authorRepository');
+class AuthorUseCase {
+  constructor(authorRepository) {
+    this.authorRepository = authorRepository;
+  }
 
-module.exports = {
   async listAuthors() {
-    return await AuthorRepository.findAll();
-  },
+    return await this.authorRepository.findAll();
+  }
 
   async getAuthor(id) {
-    return await AuthorRepository.findById(id);
-  },
+    return await this.authorRepository.findById(id);
+  }
 
   async createAuthor(data) {
-    return await AuthorRepository.create(data);
-  },
+    return await this.authorRepository.create(data);
+  }
 
   async updateAuthor(id, data) {
-    return await AuthorRepository.update(id, data);
-  },
+    return await this.authorRepository.update(id, data);
+  }
 
   async deleteAuthor(id) {
-    return await AuthorRepository.delete(id);
+    return await this.authorRepository.delete(id);
   }
-};
+}
+
+module.exports = AuthorUseCase;
