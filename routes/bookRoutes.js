@@ -1,11 +1,21 @@
 const express = require('express');
 const router = express.Router();
-const BookController = require('../controllers/bookController');
 
-router.get('/books', BookController.index);
-router.get('/books/:id', BookController.show);
-router.post('/books', BookController.store);
-router.put('/books/:id', BookController.update);
-router.delete('/books/:id', BookController.destroy);
+const { Book, Category } = require('../models');
+const BookRepository = require('../repositories/bookRepository');
+const BookUseCase = require('../useCases/bookUseCase');
+const BookController = require('../controllers/bookController');
+const validate = require('../middlewares/validate');
+const { createBookSchema, updateBookSchema } = require('../schemas/bookSchema');
+
+const bookRepository = new BookRepository(Book, Category);
+const bookUseCase = new BookUseCase(bookRepository);
+const bookController = new BookController(bookUseCase);
+
+router.get('/books', bookController.index);
+router.get('/books/:id', bookController.show);
+router.post('/books', validate(createBookSchema), bookController.store);
+router.put('/books/:id', validate(updateBookSchema), bookController.update);
+router.delete('/books/:id', bookController.destroy);
 
 module.exports = router;
